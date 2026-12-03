@@ -2270,6 +2270,12 @@ ${getLogoHtml(udInfo.logo, '60px')}
             XLSX.writeFile(workbook, `Laporan_Laba_Rugi_UD_BERKAH_${todayStr}.xlsx`);
         }
  
+        document.getElementById('customer-name').addEventListener('change', function() {
+            if (this.value === 'SPPG LINGSAR') {
+                document.getElementById('jenis-penjualan').value = 'Eceran';
+            }
+        });
+
         window.addEventListener('keydown', (e) => {
             if (e.key === 'F3') { e.preventDefault(); document.getElementById('pos-search').focus(); }
             if (e.key === 'F10') { e.preventDefault(); openPriceChoiceModal(); }
