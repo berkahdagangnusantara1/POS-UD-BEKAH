@@ -264,7 +264,7 @@
                     </div>
                     <i class="fa-solid fa-chevron-right text-sm"></i>
                 </button>
-                <button onclick="selectPriceTier('grosir')" class="w-full bg-[#334155] hover:bg-[#10B981] hover:text-slate-950 border border-[#10B981] text-white p-3.5 rounded-lg text-left transition flex items-center justify-between group active:scale-95">
+                <button id="btn-tier-grosir" onclick="selectPriceTier('grosir')" class="w-full bg-[#334155] hover:bg-[#10B981] hover:text-slate-950 border border-[#10B981] text-white p-3.5 rounded-lg text-left transition flex items-center justify-between group active:scale-95">
                     <div>
                         <div class="font-bold text-sm group-hover:text-slate-950">(2) Jual Harga Grosir</div>
                         <div class="text-[11px] text-slate-400 group-hover:text-slate-800">Harga Jual Normal | Modal = Modal Asli</div>
@@ -934,6 +934,15 @@
  
         function openPriceChoiceModal() {
             if (cart.length === 0) return alert('Keranjang belanja masih kosong!');
+            const customer = document.getElementById('customer-name').value;
+            const btnGrosir = document.getElementById('btn-tier-grosir');
+            if (btnGrosir) {
+                if (customer === 'SPPG LINGSAR') {
+                    btnGrosir.classList.add('hidden');
+                } else {
+                    btnGrosir.classList.remove('hidden');
+                }
+            }
             document.getElementById('price-choice-modal').classList.remove('hidden');
         }
  
